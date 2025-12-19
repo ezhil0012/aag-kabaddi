@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>AAG Kabaddi Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{font-family:Poppins,sans-serif;background:#f9fafb;color:#111;overflow-x:hidden}
+img,iframe{max-width:100%;display:block}
+
+/* ===== HEADER ===== */
+header{background:#0f172a;position:sticky;top:0;z-index:100}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem;max-width:1200px;margin:auto}
+.logo{color:#fff;font-weight:700}
+.menu{display:flex;gap:1rem}
+.menu a{color:#fff;text-decoration:none;padding:.5rem .8rem;border-radius:6px}
+.menu a:hover{background:#2563eb}
+.toggle{display:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('banner1.png') center/cover no-repeat;padding:4rem 1rem;text-align:center;color:#fff}
+.hero h1{font-size:clamp(1.6rem,5vw,2.8rem)}
+.hero p{font-size:clamp(.95rem,3vw,1.1rem);margin-top:.5rem}
+
+/* ===== SECTION ===== */
+section{padding:3rem 1rem;max-width:1200px;margin:auto}
+section h2{text-align:center;margin-bottom:1.5rem;font-size:clamp(1.3rem,4vw,2rem)}
+.card{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+
+/* ===== VIDEO GRID ===== */
+.videos{display:grid;grid-template-columns:1fr;gap:1rem}
+.video{aspect-ratio:16/9;border-radius:14px;overflow:hidden}
+.video iframe{width:100%;height:100%}
+
+/* ===== TEAM ===== */
+.team{display:grid;grid-template-columns:1fr;gap:1rem}
+.team-card{background:#fff;border-radius:14px;overflow:hidden;text-align:center}
+.team-card img{width:100%;height:auto}
+.team-card h4{padding:.8rem}
+
+/* ===== FORM ===== */
+form{display:grid;gap:.8rem;max-width:500px;margin:auto}
+input,select,button{padding:.7rem;border-radius:8px;border:1px solid #ccc;font-size:1rem;width:100%}
+.gender{display:flex;gap:1rem;flex-wrap:wrap}
+button{background:#2563eb;color:#fff;border:none;font-weight:600}
+
+/* ===== FOOTER ===== */
+footer{background:#0f172a;color:#fff;text-align:center;padding:1rem;font-size:.9rem}
+
+/* ===== TABLET ===== */
+@media(min-width:600px){
+  .videos{grid-template-columns:1fr 1fr}
+  .team{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== DESKTOP ===== */
+@media(min-width:900px){
+  .menu{display:flex}
+  .toggle{display:none}
+  .team{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== MOBILE NAV ===== */
+@media(max-width:899px){
+  .toggle{display:block}
+  .menu{display:none;flex-direction:column;width:100%;background:#0f172a;margin-top:1rem}
+  .menu.active{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">AAG KILIYUR</div>
+    <div class="toggle" onclick="menuToggle()">☰</div>
+    <div class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#videos">Matches</a>
+      <a href="#team">Team</a>
+      <a href="#register">Register</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Welcome to AAG Kabaddi Academy</h1>
+  <p>Discipline • Strength • Champions</p>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <div class="card"> AAG Kabaddi Academy is dedicated to nurturing young talent and promoting the spirit of kabaddi through disciplined training and teamwork. We provide structured coaching that focuses on fitness, agility, strength, and core kabaddi techniques. Our experienced trainers help players develop confidence, strategy, and match awareness. The academy emphasizes discipline, sportsmanship, and mental toughness alongside physical skills. At AAG Kabaddi Academy, learners grow into skilled players ready to compete at higher levels.
+ </div>
+</section>
+
+<section id="videos">
+  <h2>Our Matches</h2>
+  <div class="videos">
+    <div class="video"><iframe src="https://www.youtube.com/embed/gt_2okjOroI" allowfullscreen></iframe></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/quKneSs6xtg" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section id="team">
+  <h2>Our Team</h2>
+  <div class="team">
+    <div class="team-card"><img src="image2.jpg"><h4>Team AAG</h4></div>
+    <div class="team-card"><img src="image4.jpg"><h4>Team AAG</h4></div>
+  </div>
+</section>
+
+<section id="register">
+  <h2>Register To Join AAG</h2>
+  <div class="card">
+    <form>
+      <input placeholder="Name">
+      <input type="number" placeholder="Age">
+      <div class="gender"><label><input type="radio" name="g"> Male</label><label><input type="radio" name="g"> Female</label></div>
+      <input placeholder="Phone">
+      <input placeholder="Address">
+      <select><option>Offence</option><option>Defence</option><option>All Rounder</option></select>
+      <button>Submit</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 AAG Kabaddi Academy</footer>
+
+<script>
+function menuToggle(){document.getElementById('menu').classList.toggle('active')}
+</script>
+
+</body>
+</html>
